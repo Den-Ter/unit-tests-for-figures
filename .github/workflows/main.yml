@@ -1,0 +1,17 @@
+name: Test_Figures
+on: push
+jobs:
+  unit_test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v3
+      - name: Install Python
+        uses: actions/setup-python@v3
+        with:
+          python-version: '3.11'
+      - name: Run tests
+        run: python -m unittest tests/figures_test.py
